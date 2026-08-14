@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Time — Premier League Team &amp; Season Lookup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="eyebrow">CLASSIFIED RESULTS</span>
+      <h1>FULL&nbsp;TIME</h1>
+      <p class="subhead">Premier League team &amp; season lookup</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Search controls">
+      <label for="season-select" class="area-slabel">Season</label>
+      <label for="team-select" class="area-tlabel">Team</label>
+      <span class="area-blabel" aria-hidden="true">&nbsp;</span>
+
+      <select id="season-select" class="area-sselect"></select>
+      <select id="team-select" class="area-tselect" disabled>
+        <option>Loading…</option>
+      </select>
+      <button id="lookup-btn" class="area-button" type="button" disabled>Show stats</button>
+
+      <span class="area-shint field-hint">Free API plan only covers 2023/24 onward.</span>
+      <span class="area-thint field-hint" aria-hidden="true">&nbsp;</span>
+      <span class="area-bhint" aria-hidden="true">&nbsp;</span>
+    </section>
+
+    <p id="status-line" class="status-line" role="status"></p>
+
+    <section id="results" class="results" hidden>
+      <div class="scoreboard">
+        <div class="score-panel">
+          <span class="score-panel-label">Record</span>
+          <div class="score-digits" id="record-digits">— — —</div>
+          <span class="score-panel-sub" id="record-sub"></span>
+        </div>
+        <div class="score-panel">
+          <span class="score-panel-label">Goals</span>
+          <div class="score-digits" id="goals-digits">— : —</div>
+          <span class="score-panel-sub">For : Against</span>
+        </div>
+        <div class="score-panel">
+          <span class="score-panel-label">Position</span>
+          <div class="score-digits" id="position-digits">—</div>
+          <span class="score-panel-sub" id="position-sub"></span>
+        </div>
+      </div>
+
+      <div class="split-tables">
+        <div class="split-table">
+          <h2>Home</h2>
+          <table id="home-split-table"><tbody></tbody></table>
+        </div>
+        <div class="split-table">
+          <h2>Away</h2>
+          <table id="away-split-table"><tbody></tbody></table>
+        </div>
+      </div>
+
+      <h2 class="section-title">Form</h2>
+      <div class="form-chart-wrap">
+        <svg id="form-chart" class="form-chart" viewBox="0 0 640 150" role="img" aria-label="Form line: rises on a win, falls on a loss, flat on a draw"></svg>
+      </div>
+
+      <h2 class="section-title">Position through the season</h2>
+      <div class="position-chart-wrap">
+        <svg id="position-chart" class="position-chart" viewBox="0 0 640 180" role="img" aria-label="League position by matchday"></svg>
+      </div>
+
+      <h2 class="section-title">Table after N games</h2>
+      <p class="hint">Ties broken by points → goal difference → goals scored (no head-to-head), so this may differ from the official table by a place in rare cases.</p>
+      <div class="field matchday-field">
+        <label for="matchday-select">Show table as it stood after matchday</label>
+        <select id="matchday-select"></select>
+      </div>
+      <table class="league-table" id="league-table">
+        <thead>
+          <tr>
+            <th>Pos</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th>
+          </tr>
+        </thead>
+        <tbody id="league-table-body"></tbody>
+      </table>
+
+      <h2 class="section-title">Match by match</h2>
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>MD</th>
+            <th>Date</th>
+            <th>Venue</th>
+            <th>Opponent</th>
+            <th>Score</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+
+      <h2 class="section-title">Top scorers — league wide</h2>
+      <p class="hint" id="scorers-hint"></p>
+      <table class="scorers-table" id="scorers-table" hidden>
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Team</th>
+            <th>Goals</th>
+            <th>Assists</th>
+          </tr>
+        </thead>
+        <tbody id="scorers-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data via <a href="https://www.football-data.org" target="_blank" rel="noopener">football-data.org</a>. Individual player match stats aren't available on this data plan — only team results, standings, and league-wide top scorers.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
